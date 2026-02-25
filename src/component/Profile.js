@@ -8,17 +8,16 @@ const  Profile=()=> {
         console.log(user);
         const docRef = doc(db ,"Users" ,user.uid);
         const docSnap = await getDoc(docRef);
-        if(docSnap.exists()){
-          setUserDetails(docSnap.data());
-          console.log(docSnap.data());
-          console.log("log in 000")
-        }else{
-          console.log("User is not logged in")
-        }
+       console.log(docSnap);
       })
     }
     useEffect(()=>{
       fetchUserData()
+
+
+
+
+
     },[]);
   return (
     <div>
@@ -34,10 +33,15 @@ const  Profile=()=> {
   <button className="btn btn-primary"> Logout</button>
   </>
 ):(
-  <p>Loading...</p>
+  <p>Loading...
+    <p>Email: {userDetails.email}</p>
+    <p>First Name:: {userDetails.firstName}</p>
+    <p>Last Name: {userDetails.lastName}</p>
+  </p>
+  
 )}
     </div>
   )
 }
 
-export default Profile
+export default Profile;
