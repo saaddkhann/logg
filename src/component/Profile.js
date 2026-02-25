@@ -8,7 +8,13 @@ const  Profile=()=> {
         console.log(user);
         const docRef = doc(db ,"Users" ,user.uid);
         const docSnap = await getDoc(docRef);
-       console.log(docSnap);
+        if(docSnap.exists()){
+          setUserDetails(docSnap.data());
+          console.log(docSnap.data());
+          console.log("log in 000")
+        }else{
+          console.log("User is s not logged in")
+        }
       })
     }
     useEffect(()=>{
@@ -17,7 +23,7 @@ const  Profile=()=> {
 
 
 
-
+      
     },[]);
   return (
     <div>
